@@ -13,7 +13,7 @@ interface Feedback {
  * Campo sempre visível para adicionar itens rapidamente (mantém o teclado aberto).
  * Com o campo em foco, mostra sugestões do histórico; um toque adiciona.
  */
-export function AddItemBar({ listId }: { listId: number }) {
+export function AddItemBar({ listId, autoFocus = false }: { listId: number; autoFocus?: boolean }) {
   const [name, setName] = useState('')
   const [focused, setFocused] = useState(false)
   const [feedback, setFeedback] = useState<Feedback>()
@@ -60,6 +60,7 @@ export function AddItemBar({ listId }: { listId: number }) {
       <div className="addbar__row">
         <input
           ref={inputRef}
+          autoFocus={autoFocus}
           className="input"
           placeholder="Adicionar item…"
           value={name}

@@ -240,6 +240,33 @@ describe('fluxo principal', () => {
     expect((await db.lists.toArray()).map((l) => l.name)).toEqual(['Do backup'])
   })
 
+  it('atalho "Adicionar item" sem listas: cria uma e foca o campo', async () => {
+    renderApp('/atalho/adicionar')
+    const input = await screen.findByLabelText('Nome do item')
+    await waitFor(() => expect(document.activeElement).toBe(input))
+    expect(await db.lists.count()).toBe(1)
+  })
+
+  it('atalho "Adicionar item" usa a lista ativa mais recente', async () => {
+    await db.lists.add({ name: 'Velha', status: 'active', createdAt: 1, updatedAt: 1 })
+    await db.lists.add({ name: 'Recente', status: 'active', createdAt: 2, updatedAt: 2 })
+    renderApp('/atalho/adicionar')
+    expect(await screen.findByRole('heading', { name: 'Recente' })).toBeTruthy()
+    expect(await db.lists.count()).toBe(2)
+  })
+
+  it('atalho "Ir às compras" abre o modo compra', async () => {
+    const id = await db.lists.add({ name: 'Mercado', status: 'active', createdAt: 1, updatedAt: 1 })
+    await addItem(id, { name: 'Arroz' })
+    renderApp('/atalho/comprar')
+    expect(await screen.findByText('0 de 1 no carrinho')).toBeTruthy()
+  })
+
+  it('id de lista inválido volta para "Minhas listas"', async () => {
+    renderApp('/lista/abc')
+    expect(await screen.findByText('Nenhuma lista ainda.')).toBeTruthy()
+  })
+
   it('excluir lista volta para "Minhas listas"', async () => {
     vi.spyOn(window, 'confirm').mockReturnValue(true)
     const user = userEvent.setup()

@@ -1,24 +1,20 @@
-import { useLiveQuery } from 'dexie-react-hooks'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { useNavigate, useParams } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import { TopBar } from '../../components/TopBar'
-import { db } from '../../db/db'
 import { finishShopping, toggleItem } from '../../db/shopping'
 import { useWakeLock } from '../../lib/useWakeLock'
 import { AddItemBar } from '../items/AddItemBar'
 import { groupByCategory } from '../items/grouping'
+import { useListData } from '../items/useListData'
 import { FinishDialog } from './FinishDialog'
 
 export function ShoppingPage() {
-  const listId = Number(useParams().id)
   const navigate = useNavigate()
   const [adding, setAdding] = useState(false)
   const [finishing, setFinishing] = useState(false)
   useWakeLock()
 
-  const list = useLiveQuery(async () => (await db.lists.get(listId)) ?? null, [listId])
-  const items = useLiveQuery(() => db.items.where('listId').equals(listId).toArray(), [listId])
-  const categories = useLiveQuery(() => db.categories.orderBy('order').toArray())
+  const { listId, list, items, categories } = useListData()
 
   // Enquanto finaliza, quem navega é handleFinish (para a lista nova, se houver).
   const finishedRef = useRef(false)
@@ -66,7 +62,7 @@ export function ShoppingPage() {
           </button>
         }
       >
-        {adding && <AddItemBar listId={listId} />}
+        {adding && <AddItemBar listId={listId} autoFocus />}
         <div className="progress" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={done}>
           <div className="progress__bar" style={{ width: total ? `${(done / total) * 100}%` : 0 }} />
         </div>

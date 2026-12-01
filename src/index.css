@@ -2,6 +2,8 @@
 :root {
   --color-primary: #2e7d32;
   --color-primary-contrast: #ffffff;
+  --color-topbar: #2e7d32;
+  --color-topbar-text: #ffffff;
   --color-danger: #c62828;
   --color-bg: #f5f5f5;
   --color-surface: #ffffff;
@@ -24,6 +26,8 @@
   :root {
     --color-primary: #66bb6a;
     --color-primary-contrast: #0d1f0e;
+    --color-topbar: #1b3d1e;
+    --color-topbar-text: #e8f5e9;
     --color-danger: #ef5350;
     --color-bg: #121212;
     --color-surface: #1e1e1e;
@@ -68,8 +72,8 @@ select {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: var(--color-primary);
-  color: var(--color-primary-contrast);
+  background: var(--color-topbar);
+  color: var(--color-topbar-text);
   padding: max(0.5rem, env(safe-area-inset-top)) 0.5rem 0.5rem;
   box-shadow: var(--shadow);
 }
@@ -229,9 +233,9 @@ select {
   width: 48px;
   padding: 0;
   font-size: 1.5rem;
-  background: var(--color-primary-contrast);
-  color: var(--color-primary);
-  border-color: var(--color-primary-contrast);
+  background: var(--color-topbar-text);
+  color: var(--color-topbar);
+  border-color: var(--color-topbar-text);
 }
 
 .addbar__feedback {
@@ -403,7 +407,7 @@ select {
 
 .progress__bar {
   height: 100%;
-  background: var(--color-primary-contrast);
+  background: var(--color-topbar-text);
   transition: width 0.2s ease;
 }
 

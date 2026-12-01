@@ -7,6 +7,10 @@ const base = '/compras/'
 
 export default defineConfig({
   base,
+  define: {
+    // Data do build, exibida em Configurações para saber se o app atualizou.
+    __BUILD_DATE__: JSON.stringify(new Date().toISOString()),
+  },
   plugins: [
     react(),
     VitePWA({
@@ -23,6 +27,21 @@ export default defineConfig({
         orientation: 'portrait',
         background_color: '#ffffff',
         theme_color: '#2e7d32',
+        // Atalhos ao pressionar e segurar o ícone do app
+        shortcuts: [
+          {
+            name: 'Adicionar item',
+            short_name: 'Adicionar',
+            url: `${base}#/atalho/adicionar`,
+            icons: [{ src: 'pwa-192x192.png', sizes: '192x192', type: 'image/png' }],
+          },
+          {
+            name: 'Ir às compras',
+            short_name: 'Comprar',
+            url: `${base}#/atalho/comprar`,
+            icons: [{ src: 'pwa-192x192.png', sizes: '192x192', type: 'image/png' }],
+          },
+        ],
         icons: [
           { src: 'pwa-64x64.png', sizes: '64x64', type: 'image/png' },
           { src: 'pwa-192x192.png', sizes: '192x192', type: 'image/png' },

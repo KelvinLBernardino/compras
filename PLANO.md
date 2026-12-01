@@ -21,7 +21,8 @@ funcionando offline e com todos os dados salvos **somente no celular**.
 
 1. **Ao longo dos dias:** percebeu que algo está acabando → abre o app → adiciona o item na lista ativa.
    - O app abre direto na lista ativa mais recente, com o campo de adicionar sempre visível.
-   - Atalho no ícone (pressionar e segurar): **"Adicionar item"**.
+   - Atalhos no ícone (pressionar e segurar): **"Adicionar item"** (abre a lista atual com o campo
+     em foco; cria uma lista se não houver) e **"Ir às compras"**.
    - Autocomplete com itens já usados, preenchendo a categoria automaticamente.
 2. **No mercado:** "Ir às compras" → modo compra → marca item a item.
    - Ainda é possível adicionar itens durante a compra.
@@ -98,5 +99,5 @@ src/
 - [x] **5. Arquivadas** — histórico e reutilizar
 - [x] **6. Categorias e sugestões** — CRUD de categorias (incl. novas), autocomplete
 - [x] **7. Backup** — exportar/importar, aviso de último backup
-- [ ] **8. Polimento** — atalho "Adicionar item", tema escuro, testes no celular
+- [x] **8. Polimento** — atalho "Adicionar item", tema escuro, testes no celular
 - [ ] **9. Publicação** — criar repositório no GitHub, ativar Pages, instalar no celular

@@ -10,6 +10,7 @@ import { BackupSection } from './BackupSection'
 import { CategoryDialog } from './CategoryDialog'
 
 const SUGGESTIONS_PREVIEW = 15
+const BUILD_DATE_FORMAT: Intl.DateTimeFormatOptions = { dateStyle: 'short', timeStyle: 'short' }
 
 export function SettingsPage() {
   const navigate = useNavigate()
@@ -112,6 +113,14 @@ export function SettingsPage() {
               </button>
             </>
           )}
+        </section>
+
+        <section className="section">
+          <h2 className="section__title">Sobre</h2>
+          <p className="section__hint">
+            Compras — versão de {new Date(__BUILD_DATE__).toLocaleString('pt-BR', BUILD_DATE_FORMAT)}.
+            <br />O app se atualiza sozinho quando há uma versão nova e você está com internet.
+          </p>
         </section>
       </main>
 

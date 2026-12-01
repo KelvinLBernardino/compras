@@ -1,10 +1,8 @@
-import { useLiveQuery } from 'dexie-react-hooks'
 import { useEffect, useMemo, useState } from 'react'
-import { useNavigate, useParams } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { Modal } from '../../components/Modal'
 import { NameDialog } from '../../components/NameDialog'
 import { TopBar } from '../../components/TopBar'
-import { db } from '../../db/db'
 import { deleteList, renameList } from '../../db/lists'
 import type { Item } from '../../db/types'
 import { formatDate, pluralize } from '../../lib/format'
@@ -12,19 +10,17 @@ import { ReuseDialog } from '../lists/ReuseDialog'
 import { AddItemBar } from './AddItemBar'
 import { groupByCategory } from './grouping'
 import { ItemDialog } from './ItemDialog'
+import { useListData } from './useListData'
 
 export function ListPage() {
-  const listId = Number(useParams().id)
   const navigate = useNavigate()
   const [editingId, setEditingId] = useState<number>()
   const [menuOpen, setMenuOpen] = useState(false)
   const [renaming, setRenaming] = useState(false)
   const [reusing, setReusing] = useState(false)
 
-  // null = não encontrada; undefined = carregando
-  const list = useLiveQuery(async () => (await db.lists.get(listId)) ?? null, [listId])
-  const items = useLiveQuery(() => db.items.where('listId').equals(listId).toArray(), [listId])
-  const categories = useLiveQuery(() => db.categories.orderBy('order').toArray())
+  const { listId, list, items, categories } = useListData()
+  const focusAdd = useSearchParams()[0].has('foco')
 
   useEffect(() => {
     if (list === null) navigate('/listas', { replace: true })
@@ -57,7 +53,7 @@ export function ListPage() {
           </button>
         }
       >
-        {!archived && <AddItemBar listId={listId} />}
+        {!archived && <AddItemBar key={listId} listId={listId} autoFocus={focusAdd} />}
       </TopBar>
 
       <main className="content">
