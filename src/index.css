@@ -198,9 +198,21 @@ select {
 
 .form__actions {
   display: flex;
-  justify-content: flex-end;
   gap: 0.5rem;
   margin-top: 0.5rem;
+}
+
+/* Botões de ação dividem a largura igualmente (cabem em telas estreitas). */
+.form__actions > .btn {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Ação destrutiva separada, abaixo, para evitar toque acidental. */
+.form__danger {
+  font-weight: normal;
+  border-color: transparent;
+  background: transparent;
 }
 
 .field {

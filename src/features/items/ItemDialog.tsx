@@ -77,10 +77,6 @@ function ItemForm({ item, categories, onClose }: { item: Item; categories: Categ
       </label>
 
       <div className="form__actions">
-        <button type="button" className="btn btn--danger" onClick={handleRemove}>
-          Remover
-        </button>
-        <span className="spacer" />
         <button type="button" className="btn" onClick={onClose}>
           Cancelar
         </button>
@@ -88,6 +84,9 @@ function ItemForm({ item, categories, onClose }: { item: Item; categories: Categ
           Salvar
         </button>
       </div>
+      <button type="button" className="btn btn--danger btn--block form__danger" onClick={handleRemove}>
+        Remover item
+      </button>
     </form>
   )
 }

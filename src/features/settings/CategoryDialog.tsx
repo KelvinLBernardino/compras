@@ -95,14 +95,6 @@ function CategoryForm({ category, onClose }: Omit<CategoryDialogProps, 'open'>) 
       )}
 
       <div className="form__actions">
-        {category && !category.locked && (
-          <>
-            <button type="button" className="btn btn--danger" onClick={handleDelete}>
-              Excluir
-            </button>
-            <span className="spacer" />
-          </>
-        )}
         <button type="button" className="btn" onClick={onClose}>
           Cancelar
         </button>
@@ -110,6 +102,11 @@ function CategoryForm({ category, onClose }: Omit<CategoryDialogProps, 'open'>) 
           Salvar
         </button>
       </div>
+      {category && !category.locked && (
+        <button type="button" className="btn btn--danger btn--block form__danger" onClick={handleDelete}>
+          Excluir categoria
+        </button>
+      )}
     </form>
   )
 }
