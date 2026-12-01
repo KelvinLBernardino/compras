@@ -6,6 +6,7 @@ import { moveCategory } from '../../db/categories'
 import { db } from '../../db/db'
 import { clearSuggestions, deleteSuggestion } from '../../db/suggestions'
 import type { Category } from '../../db/types'
+import { BackupSection } from './BackupSection'
 import { CategoryDialog } from './CategoryDialog'
 
 const SUGGESTIONS_PREVIEW = 15
@@ -31,6 +32,8 @@ export function SettingsPage() {
       <TopBar title="Configurações" onBack={() => navigate('/listas')} />
 
       <main className="content">
+        <BackupSection />
+
         <section className="section">
           <h2 className="section__title">Categorias</h2>
           <p className="section__hint">Use as setas para seguir a ordem dos corredores do seu mercado.</p>

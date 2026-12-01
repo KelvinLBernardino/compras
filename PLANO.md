@@ -57,8 +57,11 @@ funcionando offline e com todos os dados salvos **somente no celular**.
   contagem, último uso). Com o campo de adicionar em foco aparecem chips: vazio = mais usados;
   digitando = começa com > início de palavra > contém, depois frequência. Não sugere o que já
   está na lista. Um toque no chip adiciona com a categoria aprendida. Removíveis em Configurações.
-- **Backup:** exporta um `.json` versionado (listas, itens, categorias, sugestões) via menu de
-  compartilhamento do Android; importação substitui tudo após confirmação; aviso "último backup há X dias".
+- **Backup:** `.json` versionado (`app`, `version`, `exportedAt`, `data` com listas, itens, categorias,
+  sugestões). Exporta pelo menu de compartilhamento do Android ou salva em Downloads.
+  Restaurar valida o arquivo inteiro antes (arquivo inválido não altera nada), mostra um resumo e
+  pede confirmação; substitui todos os dados. Lembrete na tela inicial se nunca houve backup ou se
+  o último tem 14 dias ou mais.
 - **Persistência:** chamar `navigator.storage.persist()` para o Chrome não apagar os dados.
 
 ## Modelo de dados (IndexedDB)
@@ -94,6 +97,6 @@ src/
 - [x] **4. Modo compra** — marcar, progresso, Wake Lock, finalizar/arquivar
 - [x] **5. Arquivadas** — histórico e reutilizar
 - [x] **6. Categorias e sugestões** — CRUD de categorias (incl. novas), autocomplete
-- [ ] **7. Backup** — exportar/importar, aviso de último backup
+- [x] **7. Backup** — exportar/importar, aviso de último backup
 - [ ] **8. Polimento** — atalho "Adicionar item", tema escuro, testes no celular
 - [ ] **9. Publicação** — criar repositório no GitHub, ativar Pages, instalar no celular

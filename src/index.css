@@ -610,3 +610,40 @@ select {
   color: var(--color-danger);
   font-size: 0.875rem;
 }
+
+/* ---------- Backup ---------- */
+.notice--warn {
+  display: block;
+  border-left-color: #f9a825;
+  color: inherit;
+  text-decoration: none;
+}
+
+.notice--warn strong {
+  color: var(--color-primary);
+  white-space: nowrap;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.status {
+  margin: 0.75rem 0 0;
+  font-size: 0.9375rem;
+}
+
+.status--ok {
+  color: var(--color-primary);
+}
+
+.status--error {
+  color: var(--color-danger);
+}
+
+.section__hint--small {
+  margin-top: 0.75rem;
+  font-size: 0.8125rem;
+}

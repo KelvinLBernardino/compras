@@ -190,6 +190,56 @@ describe('fluxo principal', () => {
     expect(await screen.findByRole('heading', { name: 'Pet' })).toBeTruthy()
   })
 
+  it('backup: lembra na tela inicial e some depois de compartilhar', async () => {
+    const user = userEvent.setup()
+    const shared: File[] = []
+    Object.assign(navigator, {
+      canShare: () => true,
+      share: async ({ files }: { files: File[] }) => void shared.push(...files),
+    })
+    const id = await db.lists.add({ name: 'L', status: 'active', createdAt: 1, updatedAt: 1 })
+    await addItem(id, { name: 'Arroz' })
+    renderApp('/listas')
+
+    await user.click(await screen.findByText('Fazer backup →'))
+    expect(await screen.findByText('Nenhum backup feito ainda.')).toBeTruthy()
+    await user.click(screen.getByRole('button', { name: 'Compartilhar backup…' }))
+    expect(await screen.findByText('Backup compartilhado.')).toBeTruthy()
+    expect(await screen.findByText(/Último backup: .* \(hoje\)/)).toBeTruthy()
+
+    expect(shared[0].name).toMatch(/^compras-backup-\d{4}-\d{2}-\d{2}\.json$/)
+    expect(JSON.parse(await shared[0].text()).data.items[0].name).toBe('Arroz')
+
+    await user.click(screen.getByLabelText('Voltar'))
+    await screen.findByText('L')
+    expect(screen.queryByText('Fazer backup →')).toBeNull()
+    Reflect.deleteProperty(navigator, 'canShare')
+    Reflect.deleteProperty(navigator, 'share')
+  })
+
+  it('backup: restaura arquivo após confirmação e rejeita arquivo inválido', async () => {
+    const user = userEvent.setup({ applyAccept: false })
+    const confirmSpy = vi.spyOn(window, 'confirm').mockReturnValue(true)
+    const id = await db.lists.add({ name: 'Do backup', status: 'active', createdAt: 1, updatedAt: 1 })
+    await addItem(id, { name: 'Feijão' })
+    const { createBackup } = await import('./db/backup')
+    const content = JSON.stringify(await createBackup())
+    await db.lists.clear()
+    await db.items.clear()
+
+    renderApp('/config')
+    const input = await screen.findByLabelText('Arquivo de backup')
+
+    await user.upload(input, new File(['bobagem'], 'x.json', { type: 'application/json' }))
+    expect((await screen.findByRole('alert')).textContent).toMatch(/JSON inválido/)
+    expect(confirmSpy).not.toHaveBeenCalled()
+
+    await user.upload(input, new File([content], 'b.json', { type: 'application/json' }))
+    expect(await screen.findByText(/restaurado\./)).toBeTruthy()
+    expect(confirmSpy.mock.calls[0][0]).toMatch(/1 lista ativa.*1 item/s)
+    expect((await db.lists.toArray()).map((l) => l.name)).toEqual(['Do backup'])
+  })
+
   it('excluir lista volta para "Minhas listas"', async () => {
     vi.spyOn(window, 'confirm').mockReturnValue(true)
     const user = userEvent.setup()
