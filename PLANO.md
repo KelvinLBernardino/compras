@@ -13,6 +13,7 @@ funcionando offline e com todos os dados salvos **somente no celular**.
 | PWA | `vite-plugin-pwa` (manifest + Service Worker, offline) |
 | Rotas | React Router com `HashRouter` (evita 404 no Pages) |
 | Estilo | CSS puro / CSS Modules, mobile-first, tema claro/escuro automático |
+| Testes | Vitest + fake-indexeddb (lógica do banco sem navegador) |
 | Deploy | GitHub Actions → GitHub Pages a cada push na `main` |
 | Versionamento | Git local até o fim; repositório remoto criado depois |
 
@@ -55,8 +56,8 @@ funcionando offline e com todos os dados salvos **somente no celular**.
 ```
 lists       id, name, status('active'|'archived'), createdAt, updatedAt, archivedAt?
 items       id, listId, name, quantity?, note?, categoryId, checked, order, createdAt
-categories  id, name, color, order, isDefault
-suggestions id, name (normalizado, único), categoryId, count, lastUsedAt
+categories  id, name, color, order, locked (true só para "Outros")
+suggestions id, key (nome normalizado, único), name, categoryId, count, lastUsedAt
 meta        key, value   (lastBackupAt, schemaVersion)
 ```
 
@@ -78,7 +79,7 @@ src/
 ## Roadmap
 
 - [x] **1. Fundação** — Vite + TS, PWA, ícones, workflow de deploy
-- [ ] **2. Banco** — schema Dexie, seeds de categorias, persistência
+- [x] **2. Banco** — schema Dexie, seeds de categorias, persistência
 - [ ] **3. Listas e itens** — CRUD, adição rápida, app abre na lista ativa
 - [ ] **4. Modo compra** — marcar, progresso, Wake Lock, finalizar/arquivar
 - [ ] **5. Arquivadas** — histórico e reutilizar

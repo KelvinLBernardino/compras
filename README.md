@@ -10,6 +10,7 @@ npm install
 npm run dev            # servidor local
 npm run build          # build de produção em dist/
 npm run preview        # serve o build (testa PWA/offline)
+npm test               # testes (Vitest)
 npm run icons          # regenera os ícones a partir de public/icon.svg
 ```
 
