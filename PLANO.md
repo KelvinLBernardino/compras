@@ -12,8 +12,8 @@ funcionando offline e com todos os dados salvos **somente no celular**.
 | Dados | IndexedDB via Dexie.js (`useLiveQuery` para reatividade) |
 | PWA | `vite-plugin-pwa` (manifest + Service Worker, offline) |
 | Rotas | React Router com `HashRouter` (evita 404 no Pages) |
-| Estilo | CSS puro / CSS Modules, mobile-first, tema claro/escuro automático |
-| Testes | Vitest + fake-indexeddb (lógica do banco sem navegador) |
+| Estilo | CSS puro global (`src/index.css`), mobile-first, tema claro/escuro automático |
+| Testes | Vitest + fake-indexeddb (banco) + Testing Library/jsdom (telas) |
 | Deploy | GitHub Actions → GitHub Pages a cada push na `main` |
 | Versionamento | Git local até o fim; repositório remoto criado depois |
 
@@ -45,6 +45,8 @@ funcionando offline e com todos os dados salvos **somente no celular**.
 - **Categorias:** padrão — Hortifrúti, Açougue, Padaria, Laticínios, Mercearia, Bebidas, Limpeza,
   Higiene, Outros. O usuário pode **criar novas**, renomear, reordenar e excluir.
   Ao excluir uma categoria em uso, os itens vão para "Outros" (que não pode ser excluída).
+- **Itens duplicados:** adicionar um nome que já está na lista (ignorando acento/caixa) não duplica;
+  avisa "já está na lista" e, se estava marcado, desmarca.
 - **Sugestões:** cada item adicionado atualiza o histórico (nome normalizado, última categoria,
   contagem, último uso). Autocomplete ordenado por frequência.
 - **Backup:** exporta um `.json` versionado (listas, itens, categorias, sugestões) via menu de
@@ -80,7 +82,7 @@ src/
 
 - [x] **1. Fundação** — Vite + TS, PWA, ícones, workflow de deploy
 - [x] **2. Banco** — schema Dexie, seeds de categorias, persistência
-- [ ] **3. Listas e itens** — CRUD, adição rápida, app abre na lista ativa
+- [x] **3. Listas e itens** — CRUD, adição rápida, app abre na lista ativa
 - [ ] **4. Modo compra** — marcar, progresso, Wake Lock, finalizar/arquivar
 - [ ] **5. Arquivadas** — histórico e reutilizar
 - [ ] **6. Categorias e sugestões** — CRUD de categorias (incl. novas), autocomplete
