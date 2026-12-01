@@ -51,8 +51,12 @@ funcionando offline e com todos os dados salvos **somente no celular**.
   Ao excluir uma categoria em uso, os itens vão para "Outros" (que não pode ser excluída).
 - **Itens duplicados:** adicionar um nome que já está na lista (ignorando acento/caixa) não duplica;
   avisa "já está na lista" e, se estava marcado, desmarca.
+- **Categorias (gestão):** nome único (ignorando acento/caixa); nova entra antes de "Outros";
+  reordenação por setas ↑↓ (ordem dos corredores).
 - **Sugestões:** cada item adicionado atualiza o histórico (nome normalizado, última categoria,
-  contagem, último uso). Autocomplete ordenado por frequência.
+  contagem, último uso). Com o campo de adicionar em foco aparecem chips: vazio = mais usados;
+  digitando = começa com > início de palavra > contém, depois frequência. Não sugere o que já
+  está na lista. Um toque no chip adiciona com a categoria aprendida. Removíveis em Configurações.
 - **Backup:** exporta um `.json` versionado (listas, itens, categorias, sugestões) via menu de
   compartilhamento do Android; importação substitui tudo após confirmação; aviso "último backup há X dias".
 - **Persistência:** chamar `navigator.storage.persist()` para o Chrome não apagar os dados.
@@ -89,7 +93,7 @@ src/
 - [x] **3. Listas e itens** — CRUD, adição rápida, app abre na lista ativa
 - [x] **4. Modo compra** — marcar, progresso, Wake Lock, finalizar/arquivar
 - [x] **5. Arquivadas** — histórico e reutilizar
-- [ ] **6. Categorias e sugestões** — CRUD de categorias (incl. novas), autocomplete
+- [x] **6. Categorias e sugestões** — CRUD de categorias (incl. novas), autocomplete
 - [ ] **7. Backup** — exportar/importar, aviso de último backup
 - [ ] **8. Polimento** — atalho "Adicionar item", tema escuro, testes no celular
 - [ ] **9. Publicação** — criar repositório no GitHub, ativar Pages, instalar no celular

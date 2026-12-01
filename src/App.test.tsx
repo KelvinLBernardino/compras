@@ -147,6 +147,49 @@ describe('fluxo principal', () => {
     expect(await db.items.where('listId').equals(current).count()).toBe(2) // café não duplicou
   })
 
+  it('autocomplete: sugere pelo histórico e um toque adiciona com a categoria aprendida', async () => {
+    const user = userEvent.setup()
+    const padaria = (await db.categories.filter((c) => c.name === 'Padaria').first())!.id
+    const old = await db.lists.add({ name: 'Antiga', status: 'archived', createdAt: 1, updatedAt: 1 })
+    await addItem(old, { name: 'Pão francês', categoryId: padaria })
+    const id = await db.lists.add({ name: 'Atual', status: 'active', createdAt: 2, updatedAt: 2 })
+    renderApp(`/lista/${id}`)
+
+    await user.type(await screen.findByLabelText('Nome do item'), 'pa')
+    const chips = await screen.findByRole('list', { name: 'Sugestões' })
+    await user.click(within(chips).getByRole('button', { name: 'Pão francês' }))
+
+    const group = (await screen.findByRole('heading', { name: 'Padaria' })).closest('section')!
+    expect(within(group).getByText('Pão francês')).toBeTruthy()
+    expect(screen.getByLabelText('Nome do item')).toHaveProperty('value', '')
+  })
+
+  it('configurações: cria categoria e ela fica disponível na edição do item', async () => {
+    const user = userEvent.setup()
+    renderApp('/listas')
+    await user.click(await screen.findByLabelText('Configurações'))
+    await user.click(await screen.findByRole('button', { name: '+ Nova categoria' }))
+    await user.type(screen.getByLabelText('Nome'), 'Pet')
+    await user.click(screen.getByRole('button', { name: 'Salvar' }))
+    expect(await screen.findByRole('button', { name: 'Pet' })).toBeTruthy()
+
+    // nome repetido mostra erro
+    await user.click(screen.getByRole('button', { name: '+ Nova categoria' }))
+    await user.type(screen.getByLabelText('Nome'), 'pet')
+    await user.click(screen.getByRole('button', { name: 'Salvar' }))
+    expect((await screen.findByRole('alert')).textContent).toMatch(/Já existe/)
+    await user.click(screen.getByRole('button', { name: 'Cancelar' }))
+
+    const id = await db.lists.add({ name: 'L', status: 'active', createdAt: 1, updatedAt: 1 })
+    await addItem(id, { name: 'Ração' })
+    cleanup()
+    renderApp(`/lista/${id}`)
+    await user.click(await screen.findByRole('button', { name: /Ração/ }))
+    await user.selectOptions(screen.getByLabelText('Categoria'), 'Pet')
+    await user.click(screen.getByRole('button', { name: 'Salvar' }))
+    expect(await screen.findByRole('heading', { name: 'Pet' })).toBeTruthy()
+  })
+
   it('excluir lista volta para "Minhas listas"', async () => {
     vi.spyOn(window, 'confirm').mockReturnValue(true)
     const user = userEvent.setup()

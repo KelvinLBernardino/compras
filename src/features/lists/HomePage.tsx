@@ -32,7 +32,14 @@ export function HomePage() {
 
   return (
     <div className="page">
-      <TopBar title="Minhas listas" />
+      <TopBar
+        title="Minhas listas"
+        actions={
+          <Link to="/config" className="icon-btn" aria-label="Configurações">
+            ⚙
+          </Link>
+        }
+      />
 
       <main className="content">
         {lists?.length === 0 && (
