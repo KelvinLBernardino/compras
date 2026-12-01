@@ -40,7 +40,8 @@ funcionando offline e com todos os dados salvos **somente no celular**.
 
 ## Regras de negócio
 
-- **Arquivar:** `status = archived`, `archivedAt = agora`. Lista arquivada não é editável.
+- **Finalizar compra:** arquiva a lista (`status = archived`, `archivedAt = agora`; não editável).
+  Se houver itens não marcados, oferece (marcado por padrão) copiá-los para uma nova lista ativa.
 - **Reutilizar:** cria nova lista ativa copiando os itens (desmarcados). A arquivada permanece intacta.
 - **Categorias:** padrão — Hortifrúti, Açougue, Padaria, Laticínios, Mercearia, Bebidas, Limpeza,
   Higiene, Outros. O usuário pode **criar novas**, renomear, reordenar e excluir.
@@ -83,7 +84,7 @@ src/
 - [x] **1. Fundação** — Vite + TS, PWA, ícones, workflow de deploy
 - [x] **2. Banco** — schema Dexie, seeds de categorias, persistência
 - [x] **3. Listas e itens** — CRUD, adição rápida, app abre na lista ativa
-- [ ] **4. Modo compra** — marcar, progresso, Wake Lock, finalizar/arquivar
+- [x] **4. Modo compra** — marcar, progresso, Wake Lock, finalizar/arquivar
 - [ ] **5. Arquivadas** — histórico e reutilizar
 - [ ] **6. Categorias e sugestões** — CRUD de categorias (incl. novas), autocomplete
 - [ ] **7. Backup** — exportar/importar, aviso de último backup

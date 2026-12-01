@@ -6,17 +6,10 @@ import { NameDialog } from '../../components/NameDialog'
 import { TopBar } from '../../components/TopBar'
 import { db } from '../../db/db'
 import { deleteList, renameList } from '../../db/lists'
-import type { Category, Item } from '../../db/types'
 import { pluralize } from '../../lib/format'
 import { AddItemBar } from './AddItemBar'
+import { groupByCategory } from './grouping'
 import { ItemDialog } from './ItemDialog'
-
-interface Group {
-  category: Pick<Category, 'id' | 'name' | 'color'>
-  items: Item[]
-}
-
-const UNKNOWN_CATEGORY = { id: -1, name: 'Sem categoria', color: '#9e9e9e' }
 
 export function ListPage() {
   const listId = Number(useParams().id)
@@ -78,7 +71,10 @@ export function ListPage() {
                 <ul className="rows">
                   {items.map((item) => (
                     <li key={item.id}>
-                      <button className="row" onClick={() => setEditingId(item.id)}>
+                      <button
+                        className={`row${item.checked ? ' row--checked' : ''}`}
+                        onClick={() => setEditingId(item.id)}
+                      >
                         <span className="row__main">
                           <span className="row__name">{item.name}</span>
                           {item.note && <span className="row__note">{item.note}</span>}
@@ -93,6 +89,14 @@ export function ListPage() {
           </>
         )}
       </main>
+
+      {items.length > 0 && (
+        <footer className="bottombar">
+          <button className="btn btn--primary btn--block" onClick={() => navigate(`/lista/${listId}/compras`)}>
+            Ir às compras
+          </button>
+        </footer>
+      )}
 
       <ItemDialog item={editingItem} categories={categories} onClose={() => setEditingId(undefined)} />
 
@@ -129,25 +133,4 @@ export function ListPage() {
       />
     </div>
   )
-}
-
-function groupByCategory(items: Item[], categories: Category[]): Group[] {
-  const byCategory = new Map<number, Item[]>()
-  for (const item of items) {
-    const group = byCategory.get(item.categoryId) ?? []
-    group.push(item)
-    byCategory.set(item.categoryId, group)
-  }
-
-  const groups: Group[] = []
-  for (const category of categories) {
-    const group = byCategory.get(category.id)
-    if (group) groups.push({ category, items: group })
-    byCategory.delete(category.id)
-  }
-  const orphans = [...byCategory.values()].flat()
-  if (orphans.length) groups.push({ category: UNKNOWN_CATEGORY, items: orphans })
-
-  for (const g of groups) g.items.sort((a, b) => a.order - b.order)
-  return groups
 }

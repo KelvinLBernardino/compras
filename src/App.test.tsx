@@ -6,6 +6,7 @@ import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vite
 import { MemoryRouter } from 'react-router-dom'
 import App from './App'
 import { db } from './db/db'
+import { addItem } from './db/items'
 
 beforeAll(() => {
   // jsdom não implementa showModal/close do <dialog>
@@ -76,6 +77,45 @@ describe('fluxo principal', () => {
     renderApp()
     expect(await screen.findByRole('heading', { name: 'Mercado' })).toBeTruthy()
     expect(id).toBeGreaterThan(0)
+  })
+
+  it('modo compra: marca itens, mostra progresso e finaliza levando pendentes', async () => {
+    const user = userEvent.setup()
+    const id = await db.lists.add({ name: 'Mercado', status: 'active', createdAt: 1, updatedAt: 1 })
+    await addItem(id, { name: 'Arroz' })
+    await addItem(id, { name: 'Café' })
+    renderApp(`/lista/${id}`)
+
+    await user.click(await screen.findByRole('button', { name: 'Ir às compras' }))
+    expect(await screen.findByText('0 de 2 no carrinho')).toBeTruthy()
+
+    await user.click(screen.getByRole('checkbox', { name: /Arroz/ }))
+    expect(await screen.findByText('1 de 2 no carrinho')).toBeTruthy()
+    expect(screen.getByRole('checkbox', { name: /Arroz/ }).getAttribute('aria-checked')).toBe('true')
+
+    await user.click(screen.getByRole('button', { name: 'Finalizar compra' }))
+    expect(screen.getByText(/Não comprados: Café/)).toBeTruthy()
+    await user.click(screen.getByRole('button', { name: 'Finalizar' }))
+
+    // vai para a lista nova, só com o Café
+    const heading = await screen.findByRole('heading', { name: /^Compras \d{2}\/\d{2}$/ })
+    expect(heading).toBeTruthy()
+    expect(await screen.findByRole('button', { name: /Café/ })).toBeTruthy()
+    expect(screen.queryByRole('button', { name: /Arroz/ })).toBeNull()
+    expect((await db.lists.get(id))?.status).toBe('archived')
+  })
+
+  it('modo compra: finalizar tudo comprado volta para "Minhas listas"', async () => {
+    const user = userEvent.setup()
+    const id = await db.lists.add({ name: 'Mercado', status: 'active', createdAt: 1, updatedAt: 1 })
+    await addItem(id, { name: 'Arroz' })
+    renderApp(`/lista/${id}/compras`)
+
+    await user.click(await screen.findByRole('checkbox', { name: /Arroz/ }))
+    expect(await screen.findByText('Tudo no carrinho!')).toBeTruthy()
+    await user.click(screen.getByRole('button', { name: 'Finalizar compra' }))
+    await user.click(screen.getByRole('button', { name: 'Finalizar' }))
+    expect(await screen.findByText('Nenhuma lista ainda.')).toBeTruthy()
   })
 
   it('excluir lista volta para "Minhas listas"', async () => {
