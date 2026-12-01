@@ -42,7 +42,10 @@ funcionando offline e com todos os dados salvos **somente no celular**.
 
 - **Finalizar compra:** arquiva a lista (`status = archived`, `archivedAt = agora`; não editável).
   Se houver itens não marcados, oferece (marcado por padrão) copiá-los para uma nova lista ativa.
-- **Reutilizar:** cria nova lista ativa copiando os itens (desmarcados). A arquivada permanece intacta.
+- **Reutilizar:** copia os itens (desmarcados, com quantidade/observação/categoria) para uma lista ativa
+  existente — sem duplicar nomes — ou para uma nova lista. Padrão: a lista ativa mais recente.
+  A arquivada permanece intacta.
+- **Arquivada:** somente leitura (mostra o que foi e o que não foi comprado); pode ser renomeada ou excluída.
 - **Categorias:** padrão — Hortifrúti, Açougue, Padaria, Laticínios, Mercearia, Bebidas, Limpeza,
   Higiene, Outros. O usuário pode **criar novas**, renomear, reordenar e excluir.
   Ao excluir uma categoria em uso, os itens vão para "Outros" (que não pode ser excluída).
@@ -85,7 +88,7 @@ src/
 - [x] **2. Banco** — schema Dexie, seeds de categorias, persistência
 - [x] **3. Listas e itens** — CRUD, adição rápida, app abre na lista ativa
 - [x] **4. Modo compra** — marcar, progresso, Wake Lock, finalizar/arquivar
-- [ ] **5. Arquivadas** — histórico e reutilizar
+- [x] **5. Arquivadas** — histórico e reutilizar
 - [ ] **6. Categorias e sugestões** — CRUD de categorias (incl. novas), autocomplete
 - [ ] **7. Backup** — exportar/importar, aviso de último backup
 - [ ] **8. Polimento** — atalho "Adicionar item", tema escuro, testes no celular

@@ -429,7 +429,8 @@ select {
   font-weight: 700;
 }
 
-.row--checked .checkbox {
+.row--checked .checkbox,
+.checkbox--on {
   border-color: var(--color-primary);
   background: var(--color-primary);
   color: var(--color-primary-contrast);
@@ -474,4 +475,28 @@ select {
   height: 22px;
   accent-color: var(--color-primary);
   flex-shrink: 0;
+}
+
+/* ---------- Arquivadas ---------- */
+.notice {
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  border-left: 4px solid var(--color-primary);
+  font-size: 0.9375rem;
+}
+
+.link-row {
+  display: block;
+  margin-top: 1.25rem;
+  padding: 0.75rem 0;
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
 }

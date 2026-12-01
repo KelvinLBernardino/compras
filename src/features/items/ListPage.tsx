@@ -6,7 +6,9 @@ import { NameDialog } from '../../components/NameDialog'
 import { TopBar } from '../../components/TopBar'
 import { db } from '../../db/db'
 import { deleteList, renameList } from '../../db/lists'
-import { pluralize } from '../../lib/format'
+import type { Item } from '../../db/types'
+import { formatDate, pluralize } from '../../lib/format'
+import { ReuseDialog } from '../lists/ReuseDialog'
 import { AddItemBar } from './AddItemBar'
 import { groupByCategory } from './grouping'
 import { ItemDialog } from './ItemDialog'
@@ -17,6 +19,7 @@ export function ListPage() {
   const [editingId, setEditingId] = useState<number>()
   const [menuOpen, setMenuOpen] = useState(false)
   const [renaming, setRenaming] = useState(false)
+  const [reusing, setReusing] = useState(false)
 
   // null = não encontrada; undefined = carregando
   const list = useLiveQuery(async () => (await db.lists.get(listId)) ?? null, [listId])
@@ -32,36 +35,47 @@ export function ListPage() {
 
   if (!list || !items || !categories) return null
 
+  const archived = list.status === 'archived'
+  const backTo = archived ? '/arquivadas' : '/listas'
+  const bought = items.filter((i) => i.checked).length
+
   async function handleDelete() {
     if (!confirm(`Excluir a lista “${list!.name}” e todos os seus itens?`)) return
     setMenuOpen(false)
     await deleteList(listId)
-    navigate('/listas', { replace: true })
+    navigate(backTo, { replace: true })
   }
 
   return (
     <div className="page">
       <TopBar
         title={list.name}
-        onBack={() => navigate('/listas')}
+        onBack={() => navigate(backTo)}
         actions={
           <button className="icon-btn" onClick={() => setMenuOpen(true)} aria-label="Opções da lista">
             ⋮
           </button>
         }
       >
-        <AddItemBar listId={listId} />
+        {!archived && <AddItemBar listId={listId} />}
       </TopBar>
 
       <main className="content">
+        {archived && (
+          <p className="notice">
+            Compra finalizada em {formatDate(list.archivedAt ?? list.updatedAt)} · {bought} de{' '}
+            {pluralize(items.length, 'item comprado', 'itens comprados')}
+          </p>
+        )}
+
         {items.length === 0 ? (
           <div className="empty">
             <p>Lista vazia.</p>
-            <p>Quando algo estiver acabando em casa, adicione aqui.</p>
+            {!archived && <p>Quando algo estiver acabando em casa, adicione aqui.</p>}
           </div>
         ) : (
           <>
-            <p className="summary">{pluralize(items.length, 'item', 'itens')}</p>
+            {!archived && <p className="summary">{pluralize(items.length, 'item', 'itens')}</p>}
             {groups.map(({ category, items }) => (
               <section key={category.id} className="group">
                 <h2 className="group__title">
@@ -71,16 +85,21 @@ export function ListPage() {
                 <ul className="rows">
                   {items.map((item) => (
                     <li key={item.id}>
-                      <button
-                        className={`row${item.checked ? ' row--checked' : ''}`}
-                        onClick={() => setEditingId(item.id)}
-                      >
-                        <span className="row__main">
-                          <span className="row__name">{item.name}</span>
-                          {item.note && <span className="row__note">{item.note}</span>}
-                        </span>
-                        {item.quantity && <span className="row__qty">{item.quantity}</span>}
-                      </button>
+                      {archived ? (
+                        <div className="row" aria-label={`${item.name}${item.checked ? ' (comprado)' : ' (não comprado)'}`}>
+                          <span className={`checkbox${item.checked ? ' checkbox--on' : ''}`} aria-hidden="true">
+                            {item.checked && '✓'}
+                          </span>
+                          <ItemText item={item} />
+                        </div>
+                      ) : (
+                        <button
+                          className={`row${item.checked ? ' row--checked' : ''}`}
+                          onClick={() => setEditingId(item.id)}
+                        >
+                          <ItemText item={item} />
+                        </button>
+                      )}
                     </li>
                   ))}
                 </ul>
@@ -92,13 +111,31 @@ export function ListPage() {
 
       {items.length > 0 && (
         <footer className="bottombar">
-          <button className="btn btn--primary btn--block" onClick={() => navigate(`/lista/${listId}/compras`)}>
-            Ir às compras
-          </button>
+          {archived ? (
+            <button className="btn btn--primary btn--block" onClick={() => setReusing(true)}>
+              Reutilizar lista
+            </button>
+          ) : (
+            <button className="btn btn--primary btn--block" onClick={() => navigate(`/lista/${listId}/compras`)}>
+              Ir às compras
+            </button>
+          )}
         </footer>
       )}
 
-      <ItemDialog item={editingItem} categories={categories} onClose={() => setEditingId(undefined)} />
+      {!archived && (
+        <ItemDialog item={editingItem} categories={categories} onClose={() => setEditingId(undefined)} />
+      )}
+
+      <ReuseDialog
+        open={reusing}
+        sourceListId={listId}
+        onDone={(targetId) => {
+          setReusing(false)
+          navigate(`/lista/${targetId}`)
+        }}
+        onClose={() => setReusing(false)}
+      />
 
       <Modal open={menuOpen} title={list.name} onClose={() => setMenuOpen(false)}>
         <div className="menu">
@@ -132,5 +169,17 @@ export function ListPage() {
         onClose={() => setRenaming(false)}
       />
     </div>
+  )
+}
+
+function ItemText({ item }: { item: Item }) {
+  return (
+    <>
+      <span className="row__main">
+        <span className="row__name">{item.name}</span>
+        {item.note && <span className="row__note">{item.note}</span>}
+      </span>
+      {item.quantity && <span className="row__qty">{item.quantity}</span>}
+    </>
   )
 }

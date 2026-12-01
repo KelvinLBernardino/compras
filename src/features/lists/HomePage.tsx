@@ -22,6 +22,8 @@ export function HomePage() {
     )
   })
 
+  const archivedCount = useLiveQuery(() => db.lists.where('status').equals('archived').count())
+
   async function handleCreate(name: string) {
     const id = await createList(name)
     setCreating(false)
@@ -52,6 +54,12 @@ export function HomePage() {
             </li>
           ))}
         </ul>
+
+        {!!archivedCount && (
+          <Link to="/arquivadas" className="link-row">
+            Compras anteriores ({archivedCount}) →
+          </Link>
+        )}
       </main>
 
       <button className="fab" onClick={() => setCreating(true)}>

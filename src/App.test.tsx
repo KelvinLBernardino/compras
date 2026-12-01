@@ -118,6 +118,35 @@ describe('fluxo principal', () => {
     expect(await screen.findByText('Nenhuma lista ainda.')).toBeTruthy()
   })
 
+  it('arquivadas: abre somente leitura e reutiliza juntando na lista ativa', async () => {
+    const user = userEvent.setup()
+    const old = await db.lists.add({ name: 'Novembro', status: 'active', createdAt: 1, updatedAt: 1 })
+    const arroz = await addItem(old, { name: 'Arroz' })
+    await addItem(old, { name: 'Café' })
+    await db.items.update(arroz.id, { checked: true })
+    await db.lists.update(old, { status: 'archived', archivedAt: Date.now() })
+    const current = await db.lists.add({ name: 'Dezembro', status: 'active', createdAt: 2, updatedAt: 2 })
+    await addItem(current, { name: 'café' })
+
+    renderApp('/listas')
+    await user.click(await screen.findByText('Compras anteriores (1) →'))
+    expect(await screen.findByText(/1 de 2 comprados/)).toBeTruthy()
+    await user.click(screen.getByText('Novembro'))
+
+    // somente leitura: sem campo de adicionar e sem "Ir às compras"
+    expect(await screen.findByText(/Compra finalizada em/)).toBeTruthy()
+    expect(screen.queryByLabelText('Nome do item')).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Ir às compras' })).toBeNull()
+
+    await user.click(screen.getByRole('button', { name: 'Reutilizar lista' }))
+    expect((screen.getByLabelText('Juntar em “Dezembro”') as HTMLInputElement).checked).toBe(true)
+    await user.click(screen.getByRole('button', { name: 'Reutilizar' }))
+
+    expect(await screen.findByRole('heading', { name: 'Dezembro' })).toBeTruthy()
+    expect(await screen.findByRole('button', { name: /Arroz/ })).toBeTruthy()
+    expect(await db.items.where('listId').equals(current).count()).toBe(2) // café não duplicou
+  })
+
   it('excluir lista volta para "Minhas listas"', async () => {
     vi.spyOn(window, 'confirm').mockReturnValue(true)
     const user = userEvent.setup()

@@ -12,3 +12,10 @@ export function formatRelativeDay(timestamp: number, now = Date.now()): string {
 export function pluralize(count: number, singular: string, plural: string): string {
   return `${count} ${count === 1 ? singular : plural}`
 }
+
+const fullDate = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' })
+
+/** "dd/mm/aaaa". */
+export function formatDate(timestamp: number): string {
+  return fullDate.format(timestamp)
+}
