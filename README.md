@@ -5,7 +5,7 @@ com todos os dados salvos **apenas no aparelho**. Detalhes e decisões em [PLANO
 
 ## Instalar no celular (Android)
 
-1. Abra `https://<usuario>.github.io/compras/` no **Chrome**.
+1. Abra **https://kelvinlbernardino.github.io/compras/** no **Chrome**.
 2. Menu ⋮ → **Instalar app** (ou "Adicionar à tela inicial").
 3. Pronto: o ícone fica na tela inicial e o app abre sem a barra do navegador, mesmo sem internet.
 

@@ -7,7 +7,7 @@ funcionando offline e com todos os dados salvos **somente no celular**.
 
 | Tema | Decisão |
 |---|---|
-| Distribuição | PWA no GitHub Pages (`<usuario>.github.io/compras`). Só o código é hospedado; os dados ficam no aparelho. |
+| Distribuição | PWA no GitHub Pages (https://kelvinlbernardino.github.io/compras/). Só o código é hospedado; os dados ficam no aparelho. |
 | Stack | React + TypeScript + Vite |
 | Dados | IndexedDB via Dexie.js (`useLiveQuery` para reatividade) |
 | PWA | `vite-plugin-pwa` (manifest + Service Worker, offline) |
@@ -15,7 +15,7 @@ funcionando offline e com todos os dados salvos **somente no celular**.
 | Estilo | CSS puro global (`src/index.css`), mobile-first, tema claro/escuro automático |
 | Testes | Vitest + fake-indexeddb (banco) + Testing Library/jsdom (telas) |
 | Deploy | GitHub Actions → GitHub Pages a cada push na `main` |
-| Versionamento | Git local até o fim; repositório remoto criado depois |
+| Versionamento | GitHub: KelvinLBernardino/compras (público) |
 
 ## Fluxo de uso
 
@@ -100,4 +100,4 @@ src/
 - [x] **6. Categorias e sugestões** — CRUD de categorias (incl. novas), autocomplete
 - [x] **7. Backup** — exportar/importar, aviso de último backup
 - [x] **8. Polimento** — atalho "Adicionar item", tema escuro, testes no celular
-- [ ] **9. Publicação** — criar repositório no GitHub, ativar Pages, instalar no celular
+- [x] **9. Publicação** — criar repositório no GitHub, ativar Pages, instalar no celular
