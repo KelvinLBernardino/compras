@@ -210,8 +210,7 @@ select {
 
 /* Ação destrutiva separada, abaixo, para evitar toque acidental. */
 .form__danger {
-  font-weight: normal;
-  border-color: transparent;
+  border-color: var(--color-danger);
   background: transparent;
 }
 
